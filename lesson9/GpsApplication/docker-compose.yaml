@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  rabbitmq:
+    image: rabbitmq:3.10-management
+    hostname: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: -rabbitmq_management listener [{port,15672},{ip,"0.0.0.0"}] -rabbit loopback_users []
